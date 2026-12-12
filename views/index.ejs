@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title><%= appName %></title>
+  <link rel="stylesheet" href="file:///<%= baseDir %>/public/css/browser.css" />
+</head>
+<body data-home="<%= defaultHome %>">
+
+  <%- include('partials/titlebar') %>
+  <%- include('partials/navbar') %>
+
+  <div class="progress-bar" id="progress"></div>
+
+  <!-- Collapsible Side Drawer for Bookmarks / History / Downloads -->
+  <div class="side-drawer" id="side-drawer">
+    <div class="drawer-header">
+      <span id="drawer-title">Bookmarks</span>
+      <button class="icon-btn" id="close-drawer">✕</button>
+    </div>
+    <div class="drawer-content" id="drawer-content"></div>
+  </div>
+
+  <!-- Main Workspace: Webviews + Docked Chrome-Style DevTools -->
+  <div class="workspace" id="workspace">
+    <div class="viewport" id="viewport"></div>
+
+    <div class="devtools-resizer" id="devtools-resizer"></div>
+
+    <div class="devtools-panel" id="devtools-panel">
+      <div class="devtools-header">
+        <div class="devtools-title">
+          <span class="devtools-badge">DevTools</span>
+          <span id="devtools-target-title">Inspecting Tab</span>
+        </div>
+        <div class="devtools-controls">
+          <button class="dt-btn" id="devtools-dock-btn" title="Toggle Dock Right / Bottom">◫</button>
+          <button class="dt-btn close" id="devtools-close-btn" title="Close DevTools (F12)">✕</button>
+        </div>
+      </div>
+      <div class="devtools-body" id="devtools-body"></div>
+    </div>
+  </div>
+
+  <!-- Auto-Update Floating Toast -->
+  <div class="update-toast" id="update-toast">
+    <div class="update-info">
+      <span class="update-dot"></span>
+      <span id="update-text">Checking for updates...</span>
+    </div>
+    <div class="update-actions">
+      <button class="primary-btn small-btn" id="restart-update-btn" style="display:none;">Restart & Install</button>
+      <button class="icon-btn" id="dismiss-update-btn">✕</button>
+    </div>
+  </div>
+
+  <%- include('partials/menu', { menuItems }) %>
+  <%- include('partials/settings-modal', { defaultHome }) %>
+
+  <script src="file:///<%= baseDir %>/public/js/browser.js"></script>
+</body>
+</html>

@@ -1,0 +1,51 @@
+{
+  "name": "vortex-browser",
+  "version": "1.0.0",
+  "description": "Vortex Custom Chromium Browser",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder --win --x64",
+    "publish": "electron-builder --win --x64 --publish always"
+  },
+  "build": {
+    "appId": "com.george.vortexbrowser",
+    "productName": "Vortex Browser",
+    "files": [
+      "main.js",
+      "views/**/*",
+      "public/**/*"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    },
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "YOUR_GITHUB_USERNAME",
+        "repo": "vortex-browser"
+      }
+    ]
+  },
+  "dependencies": {
+    "ejs": "^3.1.10",
+    "electron-updater": "^6.8.11"
+  },
+  "devDependencies": {
+    "electron": "^33.0.0",
+    "electron-builder": "^26.18.0"
+  }
+}

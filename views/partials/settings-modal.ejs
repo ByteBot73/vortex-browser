@@ -1,0 +1,37 @@
+<div class="modal-backdrop" id="settings-modal">
+  <div class="modal-card">
+    <div class="modal-header">
+      <h2>Browser Settings</h2>
+      <button class="icon-btn" id="close-settings">✕</button>
+    </div>
+
+    <div class="modal-body">
+      <div class="setting-group">
+        <label for="setting-homepage">Home Page URL</label>
+        <input type="text" id="setting-homepage" value="<%= defaultHome %>" />
+      </div>
+
+      <div class="setting-group">
+        <label for="setting-search">Default Search Engine</label>
+        <select id="setting-search">
+          <option value="https://www.google.com/search?q=">Google</option>
+          <option value="https://duckduckgo.com/?q=">DuckDuckGo</option>
+          <option value="https://www.bing.com/search?q=">Bing</option>
+          <option value="https://search.brave.com/search?q=">Brave Search</option>
+        </select>
+      </div>
+
+      <div class="setting-group">
+        <label>Privacy & Data</label>
+        <div class="setting-actions">
+          <button class="danger-btn" id="clear-history-btn">Clear Browsing History</button>
+          <button class="danger-btn" id="clear-bookmarks-btn">Reset Bookmarks</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-footer">
+      <button class="primary-btn" id="save-settings-btn">Save Changes</button>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,27 @@
+<div class="chrome-menu" id="chrome-menu">
+  <!-- Inline Zoom Row like Chrome -->
+  <div class="menu-zoom-row">
+    <span class="menu-label">Zoom</span>
+    <div class="zoom-controls">
+      <button id="zoom-out" title="Zoom Out">−</button>
+      <span id="zoom-level">100%</span>
+      <button id="zoom-in" title="Zoom In">+</button>
+      <button id="zoom-reset" title="Reset Zoom">⟲</button>
+    </div>
+  </div>
+  <div class="menu-divider"></div>
+
+  <% menuItems.forEach(item => { %>
+    <% if (item.divider) { %>
+      <div class="menu-divider"></div>
+    <% } else { %>
+      <div class="menu-item" id="<%= item.id %>">
+        <span class="menu-item-left">
+          <span class="menu-icon"><%= item.icon %></span>
+          <span><%= item.label %></span>
+        </span>
+        <span class="menu-shortcut"><%= item.shortcut %></span>
+      </div>
+    <% } %>
+  <% }) %>
+</div>

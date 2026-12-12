@@ -1,0 +1,27 @@
+<div class="navbar">
+  <button class="nav-btn" id="back" title="Back (Alt+Left)">←</button>
+  <button class="nav-btn" id="forward" title="Forward (Alt+Right)">→</button>
+  <button class="nav-btn" id="reload" title="Reload (Ctrl+R)">↻</button>
+  <button class="nav-btn" id="home" title="Home">⌂</button>
+
+  <div class="omnibox-container" id="omnibox-container">
+    <div class="omnibox-wrapper" id="omnibox-wrapper">
+      <span class="lock-icon" id="security-icon">🔍</span>
+      <input
+        type="text"
+        class="omnibox"
+        id="url-bar"
+        placeholder="Search Google or type a URL..."
+        autocomplete="off"
+        spellcheck="false"
+      />
+      <button class="bookmark-star" id="bookmark-btn" title="Bookmark this tab">☆</button>
+    </div>
+
+    <!-- Chrome-style Live Autocomplete Dropdown -->
+    <div class="autocomplete-dropdown" id="autocomplete-dropdown"></div>
+  </div>
+
+  <button class="nav-btn" id="devtools-btn" title="Developer Tools (F12)">{ }</button>
+  <button class="nav-btn dots-btn" id="dots-menu-btn" title="Customize and control <%= appName %>">⋮</button>
+</div>
