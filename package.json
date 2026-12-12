@@ -35,13 +35,14 @@
       "createStartMenuShortcut": true
     },
     "publish": [
-      {
-        "provider": "github",
-        "owner": "ByteBot73",
-        "repo": "vortex-browser",
-        "releaseType": "release"
-      }
-    ]
+  {
+    "provider": "github",
+    "owner": "ByteBot73",
+    "repo": "vortex-browser",
+    "vPrefixedTagName": true,
+    "publishAutoUpdate": true
+  }
+]
   },
   "dependencies": {
     "ejs": "^3.1.10",
