@@ -21,7 +21,9 @@
       "target": [
         {
           "target": "nsis",
-          "arch": ["x64"]
+          "arch": [
+            "x64"
+          ]
         }
       ],
       "signAndEditExecutable": false
@@ -36,7 +38,8 @@
       {
         "provider": "github",
         "owner": "ByteBot73",
-        "repo": "vortex-browser"
+        "repo": "vortex-browser",
+        "releaseType": "release"
       }
     ]
   },
