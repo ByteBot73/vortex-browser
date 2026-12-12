@@ -8,6 +8,153 @@ const ejs = require('ejs');
 const devToolsViews = new Map();
 let mainWin = null;
 
+// Built-in Ad & Tracker Blocklist
+let adBlockerEnabled = true;
+let blockedCount = 0;
+
+const BLOCKED_DOMAINS = [
+  'doubleclick.net',
+  'googlesyndication.com',
+  'googleadservices.com',
+  'googletagservices.com',
+  'googletagmanager.com',
+  'google-analytics.com',
+  'adservice.google.com',
+  'pagead2.googlesyndication.com',
+  'tpc.googlesyndication.com',
+  'imasdk.googleapis.com',
+  'amazon-adsystem.com',
+  'adnxs.com',
+  'adsrvr.org',
+  'advertising.com',
+  'adform.net',
+  'adroll.com',
+  'criteo.com',
+  'criteo.net',
+  'outbrain.com',
+  'taboola.com',
+  'pubmatic.com',
+  'rubiconproject.com',
+  'openx.net',
+  'casalemedia.com',
+  'mediavine.com',
+  'mgid.com',
+  'revcontent.com',
+  'sharethrough.com',
+  'smartadserver.com',
+  'yieldmo.com',
+  'zedo.com',
+  'popads.net',
+  'popcash.net',
+  'propellerads.com',
+  'exoclick.com',
+  'juicyads.com',
+  'trafficjunky.com',
+  'scorecardresearch.com',
+  'quantserve.com',
+  'hotjar.com',
+  'mouseflow.com',
+  'crazyegg.com',
+  'fullstory.com',
+  'mixpanel.com',
+  'segment.io',
+  'segment.com',
+  'amplitude.com',
+  'branch.io',
+  'appsflyer.com',
+  'adjust.com',
+  'moatads.com',
+  'doubleverify.com',
+  'adsafeprotected.com',
+  'chartbeat.com',
+  'newrelic.com',
+  'nr-data.net',
+  'omtrdc.net',
+  'demdex.net',
+  'krxd.net',
+  'bluekai.com',
+  'rlcdn.com',
+  'tapad.com',
+  'tiktokv.com',
+  'analytics.tiktok.com',
+  'connect.facebook.net',
+  'pixel.facebook.com',
+  'ads-twitter.com',
+  'static.ads-twitter.com',
+  'ads.linkedin.com',
+  'snap.licdn.com',
+  'tr.snapchat.com',
+  'ct.pinterest.com',
+  'ads.yahoo.com',
+  'gemini.yahoo.com',
+  'bat.bing.com',
+  'clarity.ms'
+];
+
+const BLOCKED_URL_PATTERNS = [
+  '/pagead/',
+  '/adsid/',
+  '/adsystem/',
+  '/doubleclick/',
+  '/bannerad',
+  '/popunder',
+  'googleads.',
+  'adserver.'
+];
+
+function isBlockedRequest(rawUrl) {
+  try {
+    const parsed = new URL(rawUrl);
+    if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') return false;
+
+    const host = parsed.hostname.toLowerCase();
+    for (const domain of BLOCKED_DOMAINS) {
+      if (host === domain || host.endsWith('.' + domain)) {
+        return true;
+      }
+    }
+
+    const fullLower = rawUrl.toLowerCase();
+    for (const pattern of BLOCKED_URL_PATTERNS) {
+      if (fullLower.includes(pattern)) {
+        return true;
+      }
+    }
+  } catch (_) {
+    return false;
+  }
+  return false;
+}
+
+function setupAdBlocker() {
+  session.defaultSession.webRequest.onBeforeRequest({ urls: ['*://*/*'] }, (details, callback) => {
+    if (!adBlockerEnabled) {
+      callback({ cancel: false });
+      return;
+    }
+
+    // Never block top-level page navigations the user explicitly typed/clicked
+    if (details.resourceType === 'mainFrame') {
+      callback({ cancel: false });
+      return;
+    }
+
+    if (isBlockedRequest(details.url)) {
+      blockedCount++;
+      if (mainWin && !mainWin.isDestroyed()) {
+        mainWin.webContents.send('adblocker-stats', {
+          enabled: adBlockerEnabled,
+          count: blockedCount
+        });
+      }
+      callback({ cancel: true });
+      return;
+    }
+
+    callback({ cancel: false });
+  });
+}
+
 // Configure Auto-Updater
 autoUpdater.autoDownload = true;
 autoUpdater.autoInstallOnAppQuit = true;
@@ -19,7 +166,7 @@ function sendUpdateStatus(payload) {
 }
 
 function setupAutoUpdater() {
-  if (!app.isPackaged) return; // Skip update checks during 'npm start'
+  if (!app.isPackaged) return;
 
   autoUpdater.on('checking-for-update', () => {
     sendUpdateStatus({ state: 'checking', text: 'Checking for updates...' });
@@ -56,7 +203,6 @@ function setupAutoUpdater() {
     sendUpdateStatus({ state: 'error', text: `Update error: ${err.message}` });
   });
 
-  // Check for updates 3 seconds after startup
   setTimeout(() => {
     autoUpdater.checkForUpdates().catch(() => {});
   }, 3000);
@@ -125,6 +271,21 @@ function createWindow() {
     devToolsViews.delete(mainWin.id);
   });
 }
+
+// Ad Blocker IPC Controls
+ipcMain.handle('get-adblocker-state', () => {
+  return { enabled: adBlockerEnabled, count: blockedCount };
+});
+
+ipcMain.handle('toggle-adblocker', (event, forcedState) => {
+  adBlockerEnabled = typeof forcedState === 'boolean' ? forcedState : !adBlockerEnabled;
+  return { enabled: adBlockerEnabled, count: blockedCount };
+});
+
+ipcMain.handle('reset-adblocker-count', () => {
+  blockedCount = 0;
+  return { enabled: adBlockerEnabled, count: blockedCount };
+});
 
 // IPC: Manual update check & Restart to install
 ipcMain.on('check-for-updates', () => {
@@ -267,6 +428,7 @@ ipcMain.on('quit-app', () => {
 });
 
 app.whenReady().then(() => {
+  setupAdBlocker();
   createWindow();
   setupAutoUpdater();
 });

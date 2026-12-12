@@ -642,4 +642,40 @@ ipcRenderer.on('update-status', (event, data) => {
   }
 });
 // Launch initial tab
+
+
+/* =========================================================
+   VORTEX SHIELD (AD & TRACKER BLOCKER)
+========================================================= */
+const adblockBtn = document.getElementById('adblock-btn');
+const adblockCountEl = document.getElementById('adblock-count');
+
+function renderShieldUI(enabled, count) {
+  adblockBtn.classList.toggle('active', enabled);
+  adblockCountEl.textContent = enabled ? count.toLocaleString() : 'OFF';
+  adblockBtn.title = enabled
+    ? `Vortex Shield ON — ${count.toLocaleString()} ads & trackers blocked (Click to disable)`
+    : 'Vortex Shield OFF (Click to enable)';
+}
+
+// Sync initial state (persisted preference)
+(async () => {
+  const savedPref = localStorage.getItem('vortex_adblock_enabled');
+  const desiredState = savedPref === null ? true : savedPref === 'true';
+  const state = await ipcRenderer.invoke('toggle-adblocker', desiredState);
+  renderShieldUI(state.enabled, state.count);
+})();
+
+adblockBtn.addEventListener('click', async () => {
+  const state = await ipcRenderer.invoke('toggle-adblocker');
+  localStorage.setItem('vortex_adblock_enabled', String(state.enabled));
+  renderShieldUI(state.enabled, state.count);
+
+  // Reload active tab so changes apply immediately
+  getActiveWebview()?.reload();
+});
+
+ipcRenderer.on('adblocker-stats', (event, state) => {
+  renderShieldUI(state.enabled, state.count);
+});
 createTab(config.homepage);

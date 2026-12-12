@@ -738,3 +738,38 @@ webview.active { display: flex; }
   padding: 5px 12px;
   font-size: 12px;
 }
+
+/* Vortex Shield Ad & Tracker Blocker Button */
+.shield-btn {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  background: #27272a;
+  border: 1px solid #3f3f46;
+  color: #a1a1aa;
+  height: 30px;
+  padding: 0 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 600;
+  transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.12s ease;
+}
+.shield-btn:hover {
+  background: #323238;
+}
+.shield-btn:active {
+  transform: scale(0.94);
+}
+.shield-btn.active {
+  background: rgba(59, 130, 246, 0.16);
+  border-color: rgba(59, 130, 246, 0.55);
+  color: #60a5fa;
+}
+.shield-icon {
+  font-size: 13px;
+  line-height: 1;
+}
+.shield-count {
+  font-variant-numeric: tabular-nums;
+}
